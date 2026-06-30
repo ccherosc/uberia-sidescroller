@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Uberia — Roguelike Side Scroller</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #0c0a14;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: system-ui, sans-serif; color: #cdbff0;
+    overscroll-behavior: none;           /* no pull-to-refresh on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas {
+    image-rendering: pixelated;          /* crisp pixel art */
+    image-rendering: crisp-edges;
+    border: 2px solid #2e2348;
+    box-shadow: 0 8px 40px rgba(0,0,0,.55);
+    touch-action: none;                  /* we handle touch ourselves (no scroll/zoom) */
+    /* width/height are set by JS (resizeView) so the view fills the screen */
+  }
+  #hud { margin-top: 8px; font-size: 13px; opacity: .8; text-align: center; padding: 0 8px; }
+  b { color: #7fe27f; }
+  /* touch-primary devices use on-screen buttons instead of the keyboard hint */
+  @media (pointer: coarse) { #hud { display: none; } }
+</style>
+</head>
+<body>
+  <canvas id="game" width="384" height="216"></canvas>
+  <div id="hud">
+    Move <b>← →</b>/<b>A D</b> · Jump <b>Space</b>/<b>W</b>/<b>↑</b> · Respawn <b>R</b>
+    &nbsp;—&nbsp; reach the glowing portal to descend. Reload for a new run.
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/worldgen.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
